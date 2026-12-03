@@ -1,177 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MasterPay - Simple, Affordable and Accessible</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif}
-body{background:#e8f0ec}
-.user-wrap{padding:10px;display:flex;justify-content:center}
-.phone{width:380px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);border:8px solid #0f2a1a}
-.phone-head{background:#00663f;color:#fff;padding:14px 16px 18px}
-.top-row{display:flex;justify-content:space-between;align-items:center}
-.logo{display:flex;gap:8px;align-items:center;font-size:22px;font-weight:900}.logo span{background:#fff;color:#00663f;width:34px;height:34px;display:grid;place-items:center;border-radius:8px}
-.profile{display:flex;gap:12px;align-items:center;margin-top:14px}.profile img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:3px solid #fff}
-.verified{background:#d9f2e3;color:#00663f;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:700;display:inline-block;margin-top:4px}
-.wallet{background:#fff;color:#111;border-radius:16px;padding:13px;display:flex;justify-content:space-between;align-items:center;margin-top:14px}.wallet b{font-size:20px}.wallet button{background:#00915a;color:#fff;border:none;padding:9px 18px;border-radius:20px;font-weight:800;cursor:pointer}
-.page{display:none}.page.active{display:block}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:14px;text-align:center}.grid div{cursor:pointer;padding:8px 2px;border-radius:12px}.grid div:hover{background:#eef7f0}.grid .ic{font-size:26px;color:#00915a}.grid p{font-size:11px;font-weight:600;line-height:1.2;margin-top:4px}
-.banner{margin:8px 14px;background:#0a3d24;color:#fff;border-radius:14px;padding:16px}.banner h3{font-size:20px;line-height:1.1}.banner h3 span{color:#ffcc00}
-.trans{padding:4px 14px 10px}.trans-head{display:flex;justify-content:space-between;margin-bottom:8px}.trans-head a{color:#00915a;font-size:12px;text-decoration:none;font-weight:700}
-.t-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #f0f0f0}.t-item .arr{background:#e6f7ee;color:#00915a;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}.t-item small{color:#888;font-size:11px}
-.success{background:#d9f2e3;color:#0a7a3a;font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700}
-.bottom-nav{display:flex;justify-content:space-around;padding:10px 0 12px;border-top:1px solid #eee;color:#777;font-size:11px;text-align:center}.bottom-nav div{cursor:pointer}.bottom-nav b{color:#00915a}.bottom-nav .ic2{font-size:20px;display:block}
-.pay-head{padding:14px 16px;display:flex;gap:14px;align-items:center;border-bottom:1px solid #eee}.pay-head b{font-size:19px}
-.pay-body{padding:16px;background:#f6f9f7;min-height:420px}.pay-body label{font-size:14px;font-weight:700;display:block;margin:14px 0 6px}.pay-body input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px;background:#fff;outline:none}
-.continue{width:100%;background:#00a25e;color:#fff;border:none;padding:15px;border-radius:10px;font-weight:800;font-size:17px;margin-top:16px;cursor:pointer}
-.info{background:#e6f3ff;padding:12px;border-radius:10px;font-size:12px;margin-top:14px;line-height:1.4}
-.admin-wrap{display:none;min-height:100vh;background:#f7faf8}
-.admin-login{max-width:400px;margin:80px auto;background:#fff;padding:28px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.12);text-align:center}
-.admin-login input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-size:15px}
-.admin-login button{width:100%;background:#ffcc00;color:#000;border:none;padding:15px;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
-.admin-panel{display:none;min-height:100vh}
-.sidebar{width:200px;background:#004d2e;color:#fff;padding:16px;position:fixed;left:0;top:0;bottom:0}
-.side-logo{display:flex;gap:8px;align-items:center;font-size:20px;font-weight:900;margin-bottom:20px}.side-logo span{background:#fff;color:#00663f;width:32px;height:32px;display:grid;place-items:center;border-radius:6px}
-.side-item{padding:12px;border-radius:10px;display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer;margin-bottom:4px}.side-item.active{background:#00a25e}
-.main{margin-left:200px;padding:20px}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0}.stat{background:#fff;border-radius:12px;padding:16px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.05)}.stat b{font-size:20px;display:block;margin-top:6px}.stat small{color:#777}
-.box{background:#fff;border-radius:12px;padding:16px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th{text-align:left;color:#666;padding:10px 4px;border-bottom:1px solid #eee}td{padding:10px 4px;border-bottom:1px solid #f5f5f5}
-.pill{background:#d9f2e3;color:#0a7a3a;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}.pill.admin-pill{background:#ffcc00;color:#000}.pill.user-pill{background:#dbeaff;color:#1a5fd1}
-.user-card{background:#fff;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;margin-top:10px}.user-card img{width:44px;height:44px;border-radius:50%;object-fit:cover}
-.flex2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}.bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:10px;border-bottom:1px solid #eee}.bar-group{display:flex;gap:3px;align-items:flex-end;flex:1;justify-content:center}.bar{width:13px;border-radius:4px 4px 0 0}.bar.g{background:#00915a}.bar.r{background:#ff4d4d}.days{display:flex;justify-content:space-around;font-size:11px;color:#666;margin-top:6px}
-.qbtn{width:100%;padding:11px;border:none;border-radius:8px;margin-top:8px;font-weight:700;cursor:pointer;text-align:left}.q1{background:#d9f2e3;color:#0a6b3a}.q2{background:#dbeaff;color:#1a5fd1}.q3{background:#ffe8cc;color:#c66a00}.q4{background:#e8ddff;color:#6a2fd1}
-.admin-section{display:none}.admin-section.active{display:block}
-@media(max-width:800px){.sidebar{position:static;width:100%}.main{margin-left:0}.stats{grid-template-columns:1fr 1fr}.flex2{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-
-<!-- ================= MASTERPAY USER APP ================= -->
-<div id="userSite">
-<div class="user-wrap">
-<div class="phone">
-<div class="phone-head">
-<div class="top-row"><div class="logo"><span>M</span> MasterPay</div><div style="font-size:24px">☰</div></div>
-<div class="profile"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"><div><small>Hello, <span id="helloName">Guest</span></small><br><b id="helloPhone">Please Login</b><br><span class="verified">✔ Verified User</span></div></div>
-<div class="wallet"><div><small>💼 Wallet Balance</small><br><b id="balance">KSh 0.00</b></div><button onclick="topUp()">Top Up</button></div>
-</div>
-<div id="p-login" class="page active"><div class="pay-body"><h2 style="text-align:center">Welcome to MasterPay</h2><p style="text-align:center;color:#666;font-size:13px;margin-top:4px">User Login / Sign Up Only</p><label>Full Name (Sign Up)</label><input id="suName" placeholder="Your Name"><label>Phone</label><input id="loginPhone" placeholder="0729903527" value="0729903527"><label>Password</label><input id="loginPass" type="password" value="Rosoki22@"><button class="continue" onclick="doLogin()">Login</button><button class="continue" style="background:#eee;color:#333" onclick="doSignup()">Sign Up as User</button><div class="info">ⓘ This is USER app only. No Admin here.</div></div></div>
-<div id="p-home" class="page">
-<div class="grid"><div onclick="go('p-send')"><div class="ic">➔</div><p>Send Money<br>(M-Pesa)</p></div><div onclick="go('p-send')"><div class="ic">👥</div><p>Send Money<br>(MasterPay)</p></div><div onclick="go('p-send')"><div class="ic">🏦</div><p>Send Money<br>(Bank)</p></div><div onclick="go('p-deposit')"><div class="ic">⬇</div><p>Deposit</p></div><div onclick="go('p-paybill')"><div class="ic">🧾</div><p>Pay Bill</p></div><div onclick="go('p-paybill')"><div class="ic">🏪</div><p>Pay Till</p></div><div onclick="go('p-send')"><div class="ic">⬆</div><p>Withdraw</p></div><div onclick="go('p-savings')"><div class="ic">💰</div><p>Savings</p></div><div onclick="go('p-home')"><div class="ic">•••</div><p>More</p></div></div>
-<div class="banner"><h3>MasterPay<br>Simple, Affordable<br><span>and Accessible</span></h3></div>
-<div class="trans"><div class="trans-head"><b>Recent Transactions</b><a href="#" onclick="go('p-history')">View All →</a></div><div id="txList"></div></div>
-</div>
-<div id="p-send" class="page"><div class="pay-head"><span style="cursor:pointer" onclick="go('p-home')">←</span><b>Send Money</b></div><div class="pay-body"><label>Phone</label><input id="sendPhone" value="0729903527"><label>Amount</label><input id="sendAmt" type="number" value="500"><button class="continue" onclick="doSend()">Send Now</button></div></div>
-<div id="p-paybill" class="page"><div class="pay-head"><span style="cursor:pointer" onclick="go('p-home')">←</span><b>Pay Bills</b></div><div class="pay-body"><label>Paybill</label><input id="billNo" value="123456"><label>Account</label><input id="accNo" value="987654321"><label>Amount</label><input id="billAmt" type="number" value="500"><button class="continue" onclick="doPayBill()">Continue</button></div></div>
-<div id="p-deposit" class="page"><div class="pay-head"><span style="cursor:pointer" onclick="go('p-home')">←</span><b>Deposit</b></div><div class="pay-body"><label>Amount</label><input id="depAmt" type="number" value="1000"><button class="continue" onclick="doDeposit()">Deposit Now</button></div></div>
-<div id="p-savings" class="page"><div class="pay-head"><span style="cursor:pointer" onclick="go('p-home')">←</span><b>Savings</b></div><div class="pay-body"><div style="background:#00663f;color:#fff;padding:16px;border-radius:12px;text-align:center"><small>Total Savings</small><h2 id="savBal">KSh 5,000</h2></div><label>Save Amount</label><input id="savAmt" type="number" value="500"><button class="continue" onclick="doSave()">Save Now</button></div></div>
-<div id="p-history" class="page"><div class="pay-head"><span style="cursor:pointer" onclick="go('p-home')">←</span><b>History</b></div><div class="pay-body"><div id="txList2"></div></div></div>
-<div class="bottom-nav"><div onclick="go('p-home')"><span class="ic2">🏠</span><b>Home</b></div><div onclick="go('p-paybill')"><span class="ic2">💳</span>Payments</div><div onclick="go('p-savings')"><span class="ic2">💰</span>Savings</div><div onclick="go('p-history')"><span class="ic2">🕒</span>History</div><div onclick="go('p-login')"><span class="ic2">👤</span>Profile</div></div>
-</div>
-</div>
-</div>
-
-<!-- ================= MASTERPAY ADMIN - INDEPENDENT ================= -->
-<div id="adminSite" class="admin-wrap">
-<div id="adminLogin" class="admin-login">
-<div style="font-size:50px">🛡️</div><h2>MasterPay Admin</h2><p style="color:#666;font-size:13px;margin:6px 0">Private - Only Sawlaw</p>
-<input id="aPhone" placeholder="Admin Phone" value="0729903527">
-<input id="aPass" type="password" placeholder="Admin Password" value="Rosoki22@">
-<input id="aCode" placeholder="Admin Secret Code" value="MASTER-OWNER243">
-<button onclick="adminLogin()">🔓 Login as Admin</button>
-<p style="font-size:12px;color:#888;margin-top:12px">Owner: Sawlaw<br><a href="#" onclick="goUser()" style="color:#00915a">← Back to User App</a></p>
-</div>
-<div id="adminPanel" class="admin-panel">
-<div class="sidebar"><div class="side-logo"><span>M</span> MasterPay <span style="background:#ffcc00;color:#000;font-size:11px;padding:2px 6px;border-radius:10px">ADMIN</span></div>
-<div class="side-item active" onclick="tab('dash',this)">🏠 Dashboard</div>
-<div class="side-item" onclick="tab('users',this)">👥 Users</div>
-<div class="side-item" onclick="tab('dash',this)">≡ Transactions ›</div>
-<div class="side-item" onclick="tab('dash',this)">📊 Financial Reports ›</div>
-<div class="side-item" onclick="tab('dash',this)">⚙️ Settings ›</div>
-<div class="side-item">🎧 Support</div>
-<div class="side-item" onclick="goUser()">↩ Back to User App</div>
-<div class="side-item" onclick="location.reload()">↩ Logout</div>
-</div>
-<div class="main">
-<div id="sec-dash" class="admin-section active">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px"><div><h2>Admin Dashboard <span class="pill admin-pill">🛡️ SAWLAW - OWNER</span></h2><p style="color:#666;font-size:13px">Welcome back, Sawlaw! Independent - Users cannot see this.</p></div><div style="background:#fff;padding:8px 12px;border-radius:20px;font-weight:700;font-size:12px">03 Dec 2026 ⌄ &nbsp; Sawlaw ⌄</div></div>
-<div class="stats">
-<div class="stat"><div style="font-size:24px">👥</div><b>25,780</b><small>Total Users</small></div>
-<div class="stat"><div style="font-size:24px">👥</div><b>18,320</b><small>Active Users</small></div>
-<div class="stat"><div style="font-size:24px">💼</div><b>KSh 12.5M</b><small>Total Balance</small></div>
-<div class="stat"><div style="font-size:24px">⇄</div><b id="statTx">125,460</b><small>Total Transactions</small></div>
-<div class="stat"><div style="font-size:24px">📅</div><b id="statToday">8,950</b><small>Today's Transactions</small></div>
-<div class="stat"><div style="font-size:24px">🟣</div><b>KSh 375K</b><small>Fees Collected</small></div>
-</div>
-<div class="flex2">
-<div class="box"><h4>Transaction Overview</h4><div style="font-size:11px;text-align:right">🟩 Successful &nbsp; 🟥 Failed</div><div class="bars"><div class="bar-group"><div class="bar g" style="height:90px"></div><div class="bar r" style="height:50px"></div></div><div class="bar-group"><div class="bar g" style="height:70px"></div><div class="bar r" style="height:40px"></div></div><div class="bar-group"><div class="bar g" style="height:110px"></div><div class="bar r" style="height:55px"></div></div><div class="bar-group"><div class="bar g" style="height:80px"></div><div class="bar r" style="height:45px"></div></div><div class="bar-group"><div class="bar g" style="height:115px"></div><div class="bar r" style="height:60px"></div></div><div class="bar-group"><div class="bar g" style="height:95px"></div><div class="bar r" style="height:40px"></div></div><div class="bar-group"><div class="bar g" style="height:120px"></div><div class="bar r" style="height:65px"></div></div></div><div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
-<div class="box"><h4>Quick Actions</h4><button class="qbtn q1" onclick="tab('users',null)">👥 View All Users</button><button class="qbtn q2">≡ View Transactions</button><button class="qbtn q3">⚙️ Update Fees</button><button class="qbtn q4">📊 Generate Report</button></div>
-</div>
-<div class="box"><h4>Recent Transactions</h4><table><tr><th>Date</th><th>Type</th><th>Phone/Account</th><th>Amount</th><th>Status</th></tr><tbody id="adminTx"></tbody></table></div>
-</div>
-<div id="sec-users" class="admin-section">
-<h2>Users - Admin Only</h2><p style="color:#666;font-size:13px">Who is Admin, Who is User:</p>
-<div id="usersList"></div>
-</div>
-</div>
-</div>
-</div>
-
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MasterPay</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#e8f0ec}.box{max-width:380px;margin:0 auto;background:#fff;min-height:100vh}.head{background:#00663f;color:#fff;padding:18px}.logo{font-size:24px;font-weight:900}.logo span{background:#fff;color:#00663f;padding:4px 9px;border-radius:8px}.bal{background:#fff;color:#000;padding:14px;border-radius:14px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}.bal button{background:#00915a;color:#fff;border:0;padding:9px 16px;border-radius:20px;font-weight:700}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:14px;text-align:center}.grid div{padding:10px;cursor:pointer;border-radius:12px}.grid div:hover{background:#eef7f0}.banner{margin:8px 14px;background:#0a3d24;color:#fff;border-radius:14px;padding:16px}.banner span{color:#ffcc00}input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:7px 0;font-size:15px}.btn{width:100%;background:#00a25e;color:#fff;border:0;padding:14px;border-radius:10px;font-weight:800;font-size:16px;margin-top:8px}.card{padding:14px}.item{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #eee}.nav{display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee;color:#555;font-size:12px;text-align:center}.admin{background:#f7faf8;min-height:100vh;padding:20px}.alogin{max-width:380px;margin:60px auto;background:#fff;padding:24px;border-radius:18px;text-align:center}.alogin button{background:#ffcc00;border:0;padding:14px;width:100%;border-radius:10px;font-weight:900}.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat div{background:#fff;padding:14px;border-radius:12px;text-align:center}</style></head><body>
+<div id="userSite"><div class="box"><div class="head"><div class="logo"><span>M</span> MasterPay</div><div style="margin-top:14px">Hello, <b id="uName">Guest</b><br><small id="uPhone">Please Login</small></div><div class="bal"><div><small>Wallet Balance</small><br><b id="uBal">KSh 0.00</b></div><button onclick="topup()">Top Up</button></div></div><div id="pLogin" class="card"><h2 style="text-align:center">Welcome to MasterPay</h2><p style="text-align:center;color:#666;font-size:13px">User Login / Sign Up Only</p><input id="suName" placeholder="Full Name for Sign Up"><input id="lPhone" placeholder="Phone e.g 0729903527" value="0729903527"><input id="lPass" type="password" placeholder="Password" value="Rosoki22@"><button class="btn" onclick="login()">Login</button><button class="btn" style="background:#eee;color:#333" onclick="signup()">Sign Up as User</button><p style="font-size:12px;background:#e6f3ff;padding:10px;border-radius:8px">User App Only. No Admin Here.</p></div><div id="pHome" class="card" style="display:none"><div class="grid"><div onclick="send()">➔<br>Send Money</div><div onclick="send()">👥<br>MasterPay</div><div onclick="paybill()">🧾<br>Pay Bill</div><div onclick="topup()">⬇<br>Deposit</div><div onclick="paybill()">🏪<br>Pay Till</div><div onclick="save()">💰<br>Savings</div></div><div class="banner"><h3>MasterPay<br>Simple, Affordable<br><span>and Accessible</span></h3></div><h3>Recent Transactions</h3><div id="txList"></div></div><div class="nav"><div onclick="showHome()">🏠<br>Home</div><div onclick="paybill()">💳<br>Payments</div><div onclick="save()">💰<br>Savings</div><div onclick="showLogin()">👤<br>Profile</div></div></div></div>
+<div id="adminSite" style="display:none"><div class="admin"><div id="aLogin" class="alogin"><div style="font-size:40px">🛡️</div><h2>MasterPay Admin</h2><p style="color:#666;font-size:13px">Private - Only Sawlaw</p><input id="aPhone" value="0729903527"><input id="aPass" type="password" value="Rosoki22@"><input id="aCode" value="MASTER-OWNER243"><button onclick="adminLogin()">🔓 Login as Admin</button><p><a href="#" onclick="goUser()">← Back to User App</a></p></div><div id="aPanel" style="display:none;max-width:600px;margin:0 auto"><h2>Admin Dashboard 🛡️ SAWLAW</h2><p>Welcome back, Sawlaw! Users cannot see this.</p><div class="stat"><div><b>25,780</b><br>Total Users</div><div><b>18,320</b><br>Active Users</div><div><b>KSh 12.5M</b><br>Total Balance</div><div><b id="txCount">125,460</b><br>Transactions</div></div><div style="background:#fff;padding:14px;border-radius:12px;margin-top:12px"><h3>Quick Actions</h3><button class="btn" onclick="alert('Users: Sawlaw (ADMIN), John (USER), Mary (USER)')">👥 View All Users</button><button class="btn" style="background:#eee;color:#333" onclick="alert('Report Generated')">📊 Generate Report</button><button class="btn" style="background:#eee;color:#333" onclick="goUser()">↩ Back to User App</button></div><div style="background:#fff;padding:14px;border-radius:12px;margin-top:12px"><h3>Recent Transactions</h3><div id="aTx"></div></div></div></div></div>
 <script>
-const ADMIN_PHONE="0729903527";
-const ADMIN_PASS="Rosoki22@";
-const ADMIN_CODE="MASTER-OWNER243";
-function checkRoute(){
-  let isAdmin = window.location.search.includes('admin') || window.location.hash.includes('admin');
-  document.getElementById('userSite').style.display = isAdmin ? 'none' : 'block';
-  document.getElementById('adminSite').style.display = isAdmin ? 'block' : 'none';
-  if(isAdmin){ renderAdmin(); }
-}
-function goUser(){ window.location.href = window.location.pathname; }
-let users=[
-{name:'Sawlaw',phone:'0729903527',pass:'Rosoki22@',role:'ADMIN',bal:2500,img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200'},
-{name:'John User',phone:'0722111222',pass:'1234',role:'USER',bal:12000,img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200'},
-{name:'Mary User',phone:'0733444555',pass:'1234',role:'USER',bal:8500,img:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200'},
-];
-let current=null,balance=0,savings=5000,txCount=125460,todayTx=8950;
-let txs=[{type:'Sent to M-Pesa',phone:'0729903527',amt:500,time:'03/12/2026 09:20'},{type:'Deposit',phone:'0729903527',amt:1000,time:'03/12/2026 09:18'},{type:'Pay Bill',phone:'123456',amt:750,time:'03/12/2026 09:15'},{type:'Send to MasterPay',phone:'John',amt:300,time:'03/12/2026 09:12'}];
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}
-function doLogin(){let ph=document.getElementById('loginPhone').value.trim();let ps=document.getElementById('loginPass').value.trim();let u=users.find(x=>x.phone===ph&&x.pass===ps);if(!u){alert('Wrong phone/password. Sign Up first.');return;}current=u;balance=u.bal;render();go('p-home');alert('Welcome '+u.name);}
-function doSignup(){let name=document.getElementById('suName').value.trim();let ph=document.getElementById('loginPhone').value.trim();let ps=document.getElementById('loginPass').value.trim();if(!name||!ph||!ps){alert('Fill name, phone, password');return;}if(users.find(x=>x.phone===ph)){alert('Phone already exists! Login.');return;}let nu={name,phone:ph,pass:ps,role:'USER',bal:0,img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200'};users.push(nu);current=nu;balance=0;render();go('p-home');alert('✅ Signed Up as USER');}
-function render(){
-  document.getElementById('balance').innerText='KSh '+(current?current.bal:0).toLocaleString()+'.00';
-  document.getElementById('helloName').innerText=current?current.name:'Guest';
-  document.getElementById('helloPhone').innerText=current?current.phone:'Please Login';
-  document.getElementById('savBal').innerText='KSh '+savings.toLocaleString();
-  let h=txs.slice().reverse().map(t=>`<div class="t-item"><div class="arr">↑</div><div><b style="font-size:13px">${t.type}</b><br><small>${t.time}</small></div><div style="margin-left:auto;text-align:right"><b>KSh ${t.amt}</b><br><span class="success">Success</span></div></div>`).join('');
-  document.getElementById('txList').innerHTML=h;document.getElementById('txList2').innerHTML=h;
-}
-function renderAdmin(){
-  document.getElementById('statTx').innerText=txCount.toLocaleString();
-  document.getElementById('statToday').innerText=todayTx.toLocaleString();
-  document.getElementById('adminTx').innerHTML=txs.slice().reverse().map(t=>`<tr><td>${t.time}</td><td>${t.type}</td><td>${t.phone}</td><td>KSh ${t.amt}</td><td><span class="pill">Success</span></td></tr>`).join('');
-  document.getElementById('usersList').innerHTML=users.map(u=>`<div class="user-card"><img src="${u.img}"><div style="flex:1"><b>${u.name} - ${u.phone}</b><br><small>Balance: KSh ${u.bal}</small> <span class="pill ${u.role==='ADMIN'?'admin-pill':'user-pill'}">${u.role==='ADMIN'?'🛡️ ADMIN - SAWLAW':'👤 USER'}</span></div></div>`).join('');
-}
-function addTx(type,phone,amt){txs.push({type,phone,amt,time:new Date().toLocaleDateString('en-GB')+' '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});txCount++;todayTx++;if(current)current.bal=balance;render();renderAdmin();}
-function doSend(){let amt=+document.getElementById('sendAmt').value;if(!current){alert('Login first');go('p-login');return;}if(balance<amt){alert('Insufficient');return;}balance-=amt;addTx('Send to M-Pesa',document.getElementById('sendPhone').value,amt);alert('✅ Sent KSh '+amt);go('p-home');}
-function doPayBill(){let amt=+document.getElementById('billAmt').value;if(balance<amt){alert('Insufficient');return;}balance-=amt;addTx('Pay Bill',document.getElementById('billNo').value,amt);alert('✅ Paid Bill');go('p-home');}
-function doDeposit(){let amt=+document.getElementById('depAmt').value||0;balance+=amt;addTx('Deposit','0729903527',amt);alert('✅ Deposited');go('p-home');}
-function doSave(){let amt=+document.getElementById('savAmt').value||0;if(balance<amt){alert('Insufficient');return;}balance-=amt;savings+=amt;addTx('Savings','My Savings',amt);alert('✅ Saved');go('p-home');}
-function topUp(){if(!current){alert('Login first');go('p-login');return;}let amt=prompt('Top Up','1000');if(amt){balance+=+amt;addTx('Deposit','0729903527',+amt);alert('✅ Topped Up');}}
-function adminLogin(){
-  let ph=document.getElementById('aPhone').value.trim();
-  let ps=document.getElementById('aPass').value.trim();
-  let code=document.getElementById('aCode').value.trim();
-  if(ph===ADMIN_PHONE && ps===ADMIN_PASS && code===ADMIN_CODE){
-    document.getElementById('adminLogin').style.display='none';
-    document.getElementById('adminPanel').style.display='block';
-    renderAdmin();
-  }else{alert('❌ Wrong Admin Phone / Password / Secret Code!\nUsers cannot enter here.');}
-}
-function tab(id,el){document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));document.getElementById('sec-'+id).classList.add('active');if(el){document.querySelectorAll('.side-item').forEach(i=>i.classList.remove('active'));el.classList.add('active');}}
-checkRoute();render();renderAdmin();
-</script>
-</body>
-                                                                                                                                                                                                                                                                                                                                                                                                   </html>
+let users=[{name:'Sawlaw',phone:'0729903527',pass:'Rosoki22@',bal:2500},{name:'John User',phone:'0722111222',pass:'1234',bal:12000}];
+let cur=null,bal=0,txs=[{t:'Deposit',a:1000},{t:'Send',a:500},{t:'Pay Bill',a:750}];
+function render(){document.getElementById('uBal').innerText='KSh '+bal.toLocaleString()+'.00';document.getElementById('uName').innerText=cur?cur.name:'Guest';document.getElementById('uPhone').innerText=cur?cur.phone:'Please Login';document.getElementById('txList').innerHTML=txs.map(x=>'<div class="item"><span>'+x.t+'</span><b>KSh '+x.a+'</b></div>').join('');document.getElementById('aTx').innerHTML=txs.map(x=>'<div class="item"><span>'+x.t+'</span><b>KSh '+x.a+'</b></div>').join('');}
+function login(){let p=document.getElementById('lPhone').value.trim(),pw=document.getElementById('lPass').value.trim();let u=users.find(x=>x.phone===p&&x.pass===pw);if(!u){alert('Wrong phone/password. Click Sign Up first.');return}cur=u;bal=u.bal;render();document.getElementById('pLogin').style.display='none';document.getElementById('pHome').style.display='block';alert('Welcome '+u.name);}
+function signup(){let n=document.getElementById('suName').value.trim(),p=document.getElementById('lPhone').value.trim(),pw=document.getElementById('lPass').value.trim();if(!n||!p||!pw){alert('Fill name, phone, password');return}if(users.find(x=>x.phone===p)){alert('Phone exists! Login');return}let nu={name:n,phone:p,pass:pw,bal:0};users.push(nu);cur=nu;bal=0;render();document.getElementById('pLogin').style.display='none';document.getElementById('pHome').style.display='block';alert('Signed Up as USER');}
+function showHome(){if(!cur){alert('Login first');return}document.getElementById('pLogin').style.display='none';document.getElementById('pHome').style.display='block';}
+function showLogin(){document.getElementById('pLogin').style.display='block';document.getElementById('pHome').style.display='none';}
+function send(){if(!cur){alert('Login first');return}let a=prompt('Amount to Send','500');if(a){bal-=+a;txs.push({t:'Send',a:+a});render();alert('Sent KSh '+a);}}
+function paybill(){if(!cur){alert('Login first');return}let a=prompt('Pay Bill Amount','500');if(a){bal-=+a;txs.push({t:'Pay Bill',a:+a});render();alert('Paid Bill KSh '+a);}}
+function save(){if(!cur){alert('Login first');return}let a=prompt('Save Amount','500');if(a){bal-=+a;txs.push({t:'Savings',a:+a});render();alert('Saved KSh '+a);}}
+function topup(){if(!cur){alert('Login first');return}let a=prompt('Top Up Amount','1000');if(a){bal+=+a;txs.push({t:'Deposit',a:+a});render();alert('Topped Up');}}
+function goUser(){location.href=location.pathname;}
+function adminLogin(){let p=document.getElementById('aPhone').value.trim(),pw=document.getElementById('aPass').value.trim(),c=document.getElementById('aCode').value.trim();if(p==='0729903527'&&pw==='Rosoki22@'&&c==='MASTER-OWNER243'){document.getElementById('aLogin').style.display='none';document.getElementById('aPanel').style.display='block';}else{alert('Wrong Admin Login!');}}
+let isAdmin=location.search.includes('admin');document.getElementById('userSite').style.display=isAdmin?'none':'block';document.getElementById('adminSite').style.display=isAdmin?'block':'none';render();
+</script></body></html>
