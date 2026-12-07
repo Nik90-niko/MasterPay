@@ -3,156 +3,1266 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a7a3a">
 <title>MASTERPAY GLOBAL</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f0f4f0;padding-bottom:90px}
-.header{background:#1a7a3a;color:#fff;padding:18px 16px 30px;border-radius:0 0 24px 24px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:22px;font-weight:900} .logo span{color:#a8e6a1}
-.tag{font-size:11px;opacity:.9;margin-top:2px}
-.icons{font-size:20px}
-.hello{margin-top:16px;font-size:15px}
-.hello b{font-size:17px}
-.wallet{background:#fff;color:#111;margin:-18px 16px 0;padding:16px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.1)}
-.small{font-size:12px;color:#666}
-.balance{font-size:32px;font-weight:900;margin:4px 0}
-.currencies{display:flex;gap:6px;margin:10px 0}
-.currencies button{padding:7px 12px;border-radius:20px;border:1px solid #ddd;background:#fff;font-weight:700;cursor:pointer}
-.currencies button.active{background:#1a7a3a;color:#fff;border-color:#1a7a3a}
-.row{display:flex;gap:8px}
-.btn{flex:1;padding:12px;border-radius:12px;border:none;font-weight:800;cursor:pointer}
-.green{background:#1a7a3a;color:#fff} .light{background:#eef6ee;color:#1a7a3a}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Arial,sans-serif
+}
+
+body{
+background:#f0f4f0;
+padding-bottom:90px;
+color:#17221b
+}
+
+:root{
+--green:#1a7a3a;
+--dark:#125d2c;
+--pale:#eef6ee
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+.app{
+max-width:480px;
+margin:auto;
+min-height:100vh;
+background:#f0f4f0
+}
+
+.header{
+background:linear-gradient(140deg,#218b45,#145f2e);
+color:white;
+padding:18px 16px 30px;
+border-radius:0 0 24px 24px
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+
+.logo{
+font-size:23px;
+font-weight:900
+}
+
+.logo span{color:#a8e6a1}
+
+.tag{
+font-size:11px;
+margin-top:3px;
+opacity:.9
+}
+
+.icons{
+display:flex;
+gap:15px;
+font-size:21px
+}
+
+.iconbtn{
+border:0;
+background:transparent;
+color:white;
+font-size:21px
+}
+
+.hello{
+margin-top:17px;
+font-size:15px;
+line-height:1.5
+}
+
+.hello b{font-size:18px}
+
+.wallet{
+background:white;
+color:#111;
+margin:-18px 16px 0;
+padding:17px;
+border-radius:16px;
+box-shadow:0 4px 14px #00000016;
+position:relative
+}
+
+.small{
+font-size:12px;
+color:#666
+}
+
+.balance{
+font-size:32px;
+font-weight:900;
+margin:4px 0 9px
+}
+
+.currencies{
+display:flex;
+gap:6px;
+margin:10px 0 13px;
+overflow-x:auto;
+padding-bottom:2px
+}
+
+.currencies button{
+padding:7px 12px;
+border-radius:20px;
+border:1px solid #ddd;
+background:white;
+font-weight:700;
+flex:0 0 auto
+}
+
+.currencies button.active{
+background:var(--green);
+color:white;
+border-color:var(--green)
+}
+
+.row{
+display:flex;
+gap:8px
+}
+
+.btn{
+flex:1;
+padding:12px;
+border-radius:12px;
+border:none;
+font-weight:800
+}
+
+.green{
+background:var(--green);
+color:white
+}
+
+.light{
+background:#eef6ee;
+color:var(--green)
+}
+
 .section{padding:16px}
-.title{font-weight:800;margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.card{background:#fff;padding:14px 6px;border-radius:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer}
-.card i{font-size:22px;display:block;margin-bottom:6px}
-.card span{font-size:12px;font-weight:700}
-.global-card{background:#1a7a3a;color:#fff;padding:16px;border-radius:16px}
-.global-card h3{font-size:18px} .live{background:#fff;color:#1a7a3a;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800}
-.rates{background:#fff;color:#111;margin-top:12px;padding:12px;border-radius:12px;font-size:13px;line-height:1.8}
+
+.title{
+font-weight:800;
+margin-bottom:10px
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px
+}
+
+.card{
+background:white;
+padding:14px 6px;
+border-radius:14px;
+text-align:center;
+box-shadow:0 2px 8px #0000000d;
+cursor:pointer;
+border:0;
+color:#17221b;
+min-height:88px
+}
+
+.card i{
+font-size:23px;
+display:block;
+margin-bottom:7px;
+font-style:normal
+}
+
+.card span{
+font-size:12px;
+font-weight:700
+}
+
+.global-card{
+background:linear-gradient(135deg,#1a7a3a,#125b2d);
+color:white;
+padding:16px;
+border-radius:16px
+}
+
+.global-card h3{font-size:18px}
+
+.live{
+background:white;
+color:var(--green);
+padding:4px 8px;
+border-radius:20px;
+font-size:10px;
+font-weight:800
+}
+
+.rates{
+background:white;
+color:#111;
+margin-top:12px;
+padding:12px;
+border-radius:12px;
+font-size:13px;
+line-height:1.9
+}
+
 .rates b{float:right}
-.sendbtn{width:100%;background:#fff;color:#1a7a3a;border:none;padding:13px;border-radius:12px;font-weight:900;margin-top:12px;cursor:pointer}
-.box{background:#fff;padding:16px;border-radius:16px;margin:0 16px 14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:8px 0;font-size:15px}
-.label{font-size:12px;color:#666;font-weight:700}
-.fee{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
-.total{display:flex;justify-content:space-between;font-weight:900;font-size:16px;border-top:1px dashed #ddd;padding-top:8px;margin-top:6px}
-.tabs{display:flex;background:#e8f3e8;border-radius:12px;padding:4px;margin-bottom:12px}
-.tabs button{flex:1;padding:10px;border:none;border-radius:10px;font-weight:800;cursor:pointer;background:transparent}
-.tabs button.active{background:#1a7a3a;color:#fff}
-.hidden{display:none}
-.tx{display:flex;justify-content:space-between;background:#fff;padding:12px;border-radius:12px;margin-bottom:8px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee}
-.nav div{text-align:center;font-size:11px;font-weight:700;color:#888;cursor:pointer}
-.nav div.active{color:#1a7a3a}
+
+.sendbtn{
+width:100%;
+background:white;
+color:var(--green);
+border:none;
+padding:13px;
+border-radius:12px;
+font-weight:900;
+margin-top:12px
+}
+
+.box{
+background:white;
+padding:16px;
+border-radius:16px;
+margin:16px;
+box-shadow:0 2px 8px #0000000d
+}
+
+.pagehead{
+background:var(--green);
+color:white;
+padding:21px 16px 25px;
+border-radius:0 0 22px 22px
+}
+
+input,select{
+width:100%;
+padding:13px;
+border:1px solid #ddd;
+border-radius:12px;
+margin:8px 0 13px;
+font-size:15px;
+background:white
+}
+
+input:focus,select:focus{
+outline:2px solid #b7dfc0;
+border-color:var(--green)
+}
+
+.label{
+font-size:12px;
+color:#666;
+font-weight:700;
+display:block
+}
+
+.fee{
+display:flex;
+justify-content:space-between;
+gap:10px;
+font-size:13px;
+padding:5px 0
+}
+
+.total{
+display:flex;
+justify-content:space-between;
+gap:10px;
+font-weight:900;
+font-size:16px;
+border-top:1px dashed #ddd;
+padding-top:10px;
+margin-top:7px
+}
+
+.tabs{
+display:flex;
+background:#e8f3e8;
+border-radius:12px;
+padding:4px;
+margin-bottom:13px;
+gap:3px
+}
+
+.tabs button{
+flex:1;
+padding:10px 5px;
+border:none;
+border-radius:10px;
+font-weight:800;
+background:transparent;
+font-size:12px
+}
+
+.tabs button.active{
+background:var(--green);
+color:white
+}
+
+.hidden{display:none!important}
+
+.tx{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+background:white;
+padding:12px;
+border-radius:12px;
+margin-bottom:8px;
+font-size:13px
+}
+
+.tx small{
+color:#777;
+display:block;
+margin-top:4px
+}
+
+.tx b{white-space:nowrap}
+
+.nav{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:min(100%,480px);
+background:white;
+display:flex;
+justify-content:space-around;
+padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+border-top:1px solid #eee;
+z-index:5
+}
+
+.nav button{
+border:0;
+background:transparent;
+text-align:center;
+font-size:11px;
+font-weight:700;
+color:#888;
+min-width:52px
+}
+
+.nav button.active{color:var(--green)}
+
+.nav .ni{
+font-size:20px;
+display:block;
+margin-bottom:3px
+}
+
+.notice{
+font-size:11px;
+color:#777;
+line-height:1.5;
+margin-top:12px
+}
+
+.toast{
+position:fixed;
+bottom:91px;
+left:50%;
+transform:translateX(-50%);
+background:#183c25;
+color:white;
+padding:12px 16px;
+border-radius:12px;
+z-index:20;
+font-size:13px;
+max-width:90%;
+text-align:center;
+display:none
+}
+
+.toast.show{display:block}
+
+.modalback{
+position:fixed;
+inset:0;
+background:#0008;
+display:none;
+align-items:flex-end;
+justify-content:center;
+padding:12px;
+z-index:10
+}
+
+.modalback.show{display:flex}
+
+.modal{
+background:white;
+border-radius:22px;
+padding:20px;
+width:min(100%,450px)
+}
+
+.modalhead{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:14px
+}
+
+.modalhead h3{font-size:19px}
+
+.close{
+border:0;
+background:#eef4ee;
+border-radius:50%;
+width:34px;
+height:34px;
+font-size:20px
+}
+
+@media(min-width:520px){
+body{padding:18px 0}
+.app{border-radius:24px;overflow:hidden}
+.nav{bottom:18px;border-radius:0 0 24px 24px}
+}
+
+@media(max-width:360px){
+.balance{font-size:28px}
+.currencies button{padding:7px 10px}
+.tabs button{font-size:11px}
+}
 </style>
 </head>
+
 <body>
 
+<div class="app">
+
+<!-- HOME PAGE -->
 <div id="home">
-  <div class="header">
-    <div class="top"><div><div class="logo">Master<span>Pay</span></div><div class="tag">Simple • Affordable • Accessible • Global</div></div><div class="icons">🔔 👤</div></div>
-    <div class="hello">Hello,<br><b>Sawlaw 0729903527</b></div>
-  </div>
-  <div class="wallet">
-    <div class="small">Wallet Balance</div>
-    <div class="balance" id="bal">KSh 2,500.00</div>
-    <div class="currencies">
-      <button class="active" onclick="setCur('KES',2500,'KSh')">KES</button>
-      <button onclick="setCur('USD',19.37,'$')">USD</button>
-      <button onclick="setCur('GBP',15.15,'£')">GBP</button>
-      <button onclick="setCur('EUR',17.85,'€')">EUR</button>
-      <button onclick="setCur('AED',71,'د.إ')">AED</button>
-    </div>
-    <div class="row"><button class="btn green" onclick="show('topup')">+ Top Up</button><button class="btn light" onclick="show('send')">Send Money</button></div>
-  </div>
 
-  <div class="section">
-    <div class="title">Quick Actions</div>
-    <div class="grid">
-      <div class="card" onclick="show('send')"><i>💸</i><span>Send Money</span></div>
-      <div class="card" onclick="show('topup')"><i>📱</i><span>M-Pesa</span></div>
-      <div class="card"><i>🧾</i><span>Pay Bill</span></div>
-      <div class="card"><i>💰</i><span>Loans</span></div>
-      <div class="card"><i>📺</i><span>TV</span></div>
-      <div class="card"><i>💡</i><span>KPLC</span></div>
-      <div class="card"><i>✈️</i><span>Airtime</span></div>
-      <div class="card"><i>🏦</i><span>Save</span></div>
-      <div class="card"><i>🌍</i><span>Global</span></div>
-    </div>
-  </div>
+<header class="header">
 
-  <div class="section">
-    <div class="global-card">
-      <div style="display:flex;justify-content:space-between;align-items:center"><h3>🌍 Send Money Global</h3><span class="live">LIVE RATES</span></div>
-      <p style="font-size:12px;opacity:.9;margin-top:4px">Send to USA • UK • Dubai • Kenya</p>
-      <div class="rates"><div>1 USD = 129 KES <b>129</b></div><div>1 GBP = 165 KES <b>165</b></div><div>1 EUR = 140 KES <b>140</b></div><div>1 AED = 35 KES <b>35</b></div></div>
-      <button class="sendbtn" onclick="show('send')">Send Money Global →</button>
-    </div>
-  </div>
+<div class="top">
 
-  <div class="section">
-    <div class="title">Recent Transactions</div>
-    <div class="tx"><div>📤 Send M-Pesa<br><small>Today • +254 0729903527</small></div><b style="color:#c00">- KSh 1,000</b></div>
-    <div class="tx"><div>📥 Top Up • M-Pesa<br><small>Yesterday • From M-Pesa</small></div><b style="color:green">+ KSh 2,500</b></div>
-    <div class="tx"><div>🌍 Send Global • USA<br><small>Yesterday • $50 → KES</small></div><b style="color:#c00">- $50.00</b></div>
-  </div>
+<div>
+<div class="logo">Master<span>Pay</span></div>
+<div class="tag">
+Simple • Affordable • Accessible • Global
 </div>
+</div>
+
+<div class="icons">
+<button class="iconbtn" onclick="toast('No new notifications')">🔔</button>
+<button class="iconbtn" onclick="showPage('profile')">👤</button>
+</div>
+
+</div>
+
+<div class="hello">
+Hello,<br>
+<b>Sawlaw 0729903527</b>
+</div>
+
+</header>
+
+<!-- WALLET -->
+
+<section class="wallet">
+
+<div class="small">Wallet Balance</div>
+
+<div class="balance" id="bal">
+KSh 2,500.00
+</div>
+
+<div class="currencies">
+
+<button class="active" onclick="setCur('KES',this)">KES</button>
+<button onclick="setCur('USD',this)">USD</button>
+<button onclick="setCur('GBP',this)">GBP</button>
+<button onclick="setCur('EUR',this)">EUR</button>
+<button onclick="setCur('AED',this)">AED</button>
+
+</div>
+
+<div class="row">
+
+<button class="btn green" onclick="showPage('topup')">
++ Top Up
+</button>
+
+<button class="btn light" onclick="showPage('send')">
+Send Money
+</button>
+
+</div>
+
+<p class="notice">
+Currency display is an estimate. Your actual wallet balance is held in KES.
+</p>
+
+</section>
+
+<!-- QUICK ACTIONS -->
+
+<section class="section">
+
+<div class="title">Quick Actions</div>
+
+<div class="grid">
+
+<button class="card" onclick="showPage('send')">
+<i>💸</i><span>Send Money</span>
+</button>
+
+<button class="card" onclick="showPage('topup')">
+<i>📱</i><span>M-Pesa</span>
+</button>
+
+<button class="card" onclick="openUtility('Pay Bill')">
+<i>🧾</i><span>Pay Bill</span>
+</button>
+
+<button class="card" onclick="openUtility('Loans')">
+<i>💰</i><span>Loans</span>
+</button>
+
+<button class="card" onclick="openUtility('TV')">
+<i>📺</i><span>TV</span>
+</button>
+
+<button class="card" onclick="openUtility('KPLC')">
+<i>💡</i><span>KPLC</span>
+</button>
+
+<button class="card" onclick="openUtility('Airtime')">
+<i>✈️</i><span>Airtime</span>
+</button>
+
+<button class="card" onclick="openUtility('Save')">
+<i>🏦</i><span>Save</span>
+</button>
+
+<button class="card" onclick="showPage('global')">
+<i>🌍</i><span>Global</span>
+</button>
+
+</div>
+</section>
+
+<!-- GLOBAL TRANSFERS -->
+
+<section class="section">
+
+<div class="global-card">
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+
+<h3>🌍 Send Money Global</h3>
+
+<span class="live">SAMPLE RATES</span>
+
+</div>
+
+<p style="font-size:12px;margin-top:4px">
+Send to USA • UK • Dubai • Kenya
+</p>
+
+<div class="rates">
+
+<div>1 USD = 129 KES <b>129</b></div>
+<div>1 GBP = 165 KES <b>165</b></div>
+<div>1 EUR = 140 KES <b>140</b></div>
+<div>1 AED = 35 KES <b>35</b></div>
+
+</div>
+
+<button class="sendbtn" onclick="showPage('send')">
+Send Money Global →
+</button>
+
+</div>
+</section>
+
+<!-- RECENT TRANSACTIONS -->
+
+<section class="section">
+
+<div class="title">Recent Transactions</div>
+
+<div id="transactions"></div>
+
+</section>
+
+</div>
+
+<!-- SEND MONEY PAGE -->
 
 <div id="send" class="hidden">
-  <div class="header"><div class="logo">🌍 Send Money Global</div><div class="tag">From USA / UK / Dubai → Kenya</div></div>
-  <div class="box">
-    <div class="tabs"><button class="active">USD → KES</button><button>GBP → KES</button><button>EUR → KES</button></div>
-    <div class="label">YOU SEND</div><input type="number" id="sendAmt" value="100" oninput="calc()">
-    <div class="label">RECIPIENT M-PESA NUMBER</div><input placeholder="+254 7XX XXX XXX">
-    <div class="label">RECIPIENT NAME</div><input placeholder="e.g. Mama in Busia">
-    <div class="fee"><span>Exchange Rate</span><span>1 USD = 129 KES</span></div>
-    <div class="fee"><span>Amount</span><span>100.00 USD</span></div>
-    <div class="fee"><span>Fee (2%)</span><span>2.00 USD</span></div>
-    <div class="total"><span>Recipient Receives</span><span id="recv">KES 12,642</span></div>
-    <button class="btn green" style="width:100%;margin-top:12px" onclick="alert('Sent! KES 12,642 to M-Pesa')">Send KES 12,642 Now →</button>
-    <button class="btn light" style="width:100%;margin-top:8px" onclick="show('home')">← Back Home</button>
-  </div>
+
+<header class="pagehead">
+<div class="logo">🌍 Send Money Global</div>
+<div class="tag">International transfer calculator</div>
+</header>
+
+<div class="box">
+
+<div class="tabs" id="sendTabs">
+
+<button class="active"
+onclick="setSendCurrency('USD',129,this)">
+USD → KES
+</button>
+
+<button onclick="setSendCurrency('GBP',165,this)">
+GBP → KES
+</button>
+
+<button onclick="setSendCurrency('EUR',140,this)">
+EUR → KES
+</button>
+
 </div>
+
+<label class="label">
+YOU SEND (<span id="sendCurrency">USD</span>)
+</label>
+
+<input type="number" id="sendAmt"
+value="100" min="1" step="0.01"
+oninput="calcSend()">
+
+<label class="label">RECIPIENT M-PESA NUMBER</label>
+<input id="recipientPhone" type="tel"
+placeholder="+254 7XX XXX XXX">
+
+<label class="label">RECIPIENT NAME</label>
+<input id="recipientName"
+placeholder="Recipient's full name">
+
+<div class="fee">
+<span>Exchange Rate</span>
+<span id="rateText">1 USD = 129 KES</span>
+</div>
+
+<div class="fee">
+<span>Transfer Amount</span>
+<span id="sendDisplay">100.00 USD</span>
+</div>
+
+<div class="fee">
+<span>Demo Fee (2%)</span>
+<span id="feeDisplay">2.00 USD</span>
+</div>
+
+<div class="total">
+<span>Recipient Receives</span>
+<span id="recv">KES 12,642</span>
+</div>
+
+<button class="btn green"
+style="width:100%;margin-top:13px"
+onclick="submitGlobal()">
+Review Transfer →
+</button>
+
+<button class="btn light"
+style="width:100%;margin-top:8px"
+onclick="showPage('home')">
+← Back Home
+</button>
+
+<p class="notice">
+Sample exchange rates and fees only. No real transfer is made.
+</p>
+
+</div>
+</div>
+
+<!-- TOP UP PAGE -->
 
 <div id="topup" class="hidden">
-  <div class="header"><div class="logo">+ Top Up Wallet</div><div class="tag">M-Pesa • Card • PayPal</div></div>
-  <div class="box">
-    <div class="tabs"><button id="tMpesa" class="active" onclick="tabTop('mpesa')">M-Pesa 🇰🇪</button><button id="tCard" onclick="tabTop('card')">Card / PayPal 🌍</button></div>
 
-    <div id="paneMpesa">
-      <div class="label">PAY TO TILL</div><input value="MASTERPAY GLOBAL • Till 123456" readonly>
-      <div class="label">YOUR M-PESA NUMBER</div><input placeholder="+254 7XX XXX XXX">
-      <div class="label">AMOUNT (KES)</div><input type="number" placeholder="1000">
-      <button class="btn green" style="width:100%" onclick="alert('STK Push sent! Check your phone')">Top Up with M-Pesa →</button>
-    </div>
+<header class="pagehead">
+<div class="logo">+ Top Up Wallet</div>
+<div class="tag">M-Pesa • Card • PayPal</div>
+</header>
 
-    <div id="paneCard" class="hidden">
-      <div class="label">CURRENCY</div><select><option>USD - US Dollar</option><option>GBP - Pound</option><option>EUR - Euro</option><option>KES - Kenya Shillings</option></select>
-      <div class="label">AMOUNT</div><input type="number" value="100">
-      <div class="fee"><span>Fee (1.5%)</span><span>1.50 USD</span></div>
-      <div class="total"><span>Total to Pay</span><span>101.50 USD</span></div>
-      <button class="btn green" style="width:100%;margin-top:10px" onclick="alert('Redirecting to PayPal / Card...')">Pay with Visa / Mastercard / PayPal →</button>
-    </div>
-    <button class="btn light" style="width:100%;margin-top:10px" onclick="show('home')">← Back Home</button>
-  </div>
+<div class="box">
+
+<div class="tabs">
+
+<button id="tMpesa" class="active"
+onclick="tabTop('mpesa')">
+M-Pesa 🇰🇪
+</button>
+
+<button id="tCard"
+onclick="tabTop('card')">
+Card / PayPal 🌍
+</button>
+
 </div>
 
-<div class="nav">
-  <div class="active" onclick="show('home')">🏠<br>Home</div>
-  <div onclick="show('send')">🌍<br>Global</div>
-  <div onclick="show('topup')">➕<br>Top Up</div>
-  <div>🧾<br>History</div>
-  <div>👤<br>Profile</div>
+<div id="paneMpesa">
+
+<label class="label">PAYMENT CHANNEL</label>
+<input value="M-Pesa STK Push (demo)" readonly>
+
+<label class="label">YOUR M-PESA NUMBER</label>
+<input id="mpesaPhone" type="tel"
+placeholder="+254 7XX XXX XXX">
+
+<label class="label">AMOUNT (KES)</label>
+<input id="mpesaAmount" type="number"
+min="1" placeholder="1000">
+
+<button class="btn green"
+style="width:100%"
+onclick="demoTopup('mpesa')">
+Continue with M-Pesa →
+</button>
+
 </div>
+
+<div id="paneCard" class="hidden">
+
+<label class="label">CURRENCY</label>
+
+<select id="cardCurrency">
+<option value="USD">USD - US Dollar</option>
+<option value="GBP">GBP - Pound</option>
+<option value="EUR">EUR - Euro</option>
+<option value="KES">KES - Kenya Shillings</option>
+</select>
+
+<label class="label">AMOUNT</label>
+
+<input id="cardAmount" type="number"
+min="1" value="100">
+
+<div class="fee">
+<span>Illustrative fee (1.5%)</span>
+<b id="cardFee">1.50 USD</b>
+</div>
+
+<div class="total">
+<span>Total to Pay</span>
+<span id="cardTotal">101.50 USD</span>
+</div>
+
+<button class="btn green"
+style="width:100%;margin-top:10px"
+onclick="demoTopup('card')">
+Continue to Payment →
+</button>
+
+</div>
+
+<button class="btn light"
+style="width:100%;margin-top:10px"
+onclick="showPage('home')">
+← Back Home
+</button>
+
+<p class="notice">
+Payment gateway is not connected. This page will not charge a card or send an M-Pesa STK push.
+</p>
+
+</div>
+</div>
+
+<!-- GLOBAL PAGE -->
+
+<div id="global" class="hidden">
+
+<header class="pagehead">
+<div class="logo">🌍 Global Services</div>
+<div class="tag">International wallet services</div>
+</header>
+
+<div class="box">
+
+<h3>Available demo destinations</h3>
+
+<p style="margin-top:10px;line-height:1.8">
+🇺🇸 United States<br>
+🇬🇧 United Kingdom<br>
+🇦🇪 United Arab Emirates<br>
+🇰🇪 Kenya
+</p>
+
+<button class="btn green"
+style="width:100%;margin-top:15px"
+onclick="showPage('send')">
+Start a Transfer
+</button>
+
+</div>
+</div>
+
+<!-- HISTORY -->
+
+<div id="history" class="hidden">
+
+<header class="pagehead">
+<div class="logo">🧾 Transaction History</div>
+</header>
+
+<div class="box" id="allTransactions"></div>
+
+</div>
+
+<!-- PROFILE -->
+
+<div id="profile" class="hidden">
+
+<header class="pagehead">
+<div class="logo">👤 My Profile</div>
+</header>
+
+<div class="box">
+
+<h3>Sawlaw</h3>
+
+<p style="margin-top:8px;color:#666">
+0729903527
+</p>
+
+<p class="notice">
+Demo profile information. Account verification and profile editing require a secure backend.
+</p>
+
+<button class="btn light"
+style="width:100%;margin-top:12px"
+onclick="toast('Profile settings preview')">
+Account Settings
+</button>
+
+</div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="nav">
+
+<button class="active" data-page="home"
+onclick="showPage('home')">
+<span class="ni">🏠</span>Home
+</button>
+
+<button data-page="global"
+onclick="showPage('global')">
+<span class="ni">🌍</span>Global
+</button>
+
+<button data-page="topup"
+onclick="showPage('topup')">
+<span class="ni">➕</span>Top Up
+</button>
+
+<button data-page="history"
+onclick="showPage('history')">
+<span class="ni">🧾</span>History
+</button>
+
+<button data-page="profile"
+onclick="showPage('profile')">
+<span class="ni">👤</span>Profile
+</button>
+
+</nav>
+
+</div>
+
+<!-- CONFIRMATION MODAL -->
+
+<div class="modalback" id="modalback"
+onclick="if(event.target===this)closeModal()">
+
+<div class="modal">
+
+<div class="modalhead">
+<h3 id="modalTitle">Confirm</h3>
+<button class="close" onclick="closeModal()">×</button>
+</div>
+
+<p id="modalText" style="line-height:1.6;font-size:14px"></p>
+
+<button class="btn green"
+style="width:100%;margin-top:16px"
+onclick="closeModal()">
+Okay
+</button>
+
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
-function show(id){['home','send','topup'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
-function setCur(c,v,s){document.getElementById('bal').innerText=s+' '+v.toLocaleString()+'.00';document.querySelectorAll('.currencies button').forEach(b=>b.classList.remove('active'));event.target.classList.add('active')}
-function tabTop(t){document.getElementById('tMpesa').classList.toggle('active',t=='mpesa');document.getElementById('tCard').classList.toggle('active',t=='card');document.getElementById('paneMpesa').classList.toggle('hidden',t!='mpesa');document.getElementById('paneCard').classList.toggle('hidden',t!='card')}
-function calc(){let a=document.getElementById('sendAmt').value||0;let recv=Math.round(a*129 - a*129*0.02);document.getElementById('recv').innerText='KES '+recv.toLocaleString()}
+
+// WALLET SETTINGS
+
+const rates={
+USD:129,
+GBP:165,
+EUR:140,
+AED:35
+};
+
+let selectedCurrency='KES';
+let sendCurrency='USD';
+let sendRate=129;
+
+let kesBalance=2500;
+
+// TRANSACTION DATA
+
+let tx=JSON.parse(localStorage.getItem('mpglobal_tx')||'null')||[
+{
+name:'Send M-Pesa • 0729903527',
+detail:'Today • Demo transaction',
+amount:-1000
+},
+{
+name:'Top Up • M-Pesa',
+detail:'Yesterday • Demo transaction',
+amount:2500
+},
+{
+name:'Send Global • USA',
+detail:'Yesterday • Demo transaction',
+amount:-50
+}
+];
+
+// MONEY FORMAT
+
+function money(n,c='KES'){
+
+let sym={
+KES:'KSh',
+USD:'$',
+GBP:'£',
+EUR:'€',
+AED:'د.إ'
+}[c]||c;
+
+return sym+' '+Number(n).toLocaleString('en-KE',{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+});
+
+}
+
+// NAVIGATION
+
+function showPage(id){
+
+document.querySelectorAll(
+'#home,#send,#topup,#global,#history,#profile'
+).forEach(x=>x.classList.add('hidden'));
+
+document.getElementById(id).classList.remove('hidden');
+
+document.querySelectorAll('.nav button').forEach(b=>{
+b.classList.toggle('active',b.dataset.page===id);
+});
+
+window.scrollTo({top:0,behavior:'smooth'});
+
+if(id==='history')renderHistory();
+
+}
+
+// CURRENCY DISPLAY
+
+function setCur(c,button){
+
+selectedCurrency=c;
+
+document.querySelectorAll('.currencies button')
+.forEach(b=>b.classList.toggle('active',b===button));
+
+const values={
+KES:kesBalance,
+USD:kesBalance/129,
+GBP:kesBalance/165,
+EUR:kesBalance/140,
+AED:kesBalance/35
+};
+
+document.getElementById('bal').textContent=
+money(values[c],c);
+
+}
+
+// GLOBAL TRANSFER CALCULATOR
+
+function setSendCurrency(c,r,button){
+
+sendCurrency=c;
+sendRate=r;
+
+document.querySelectorAll('#sendTabs button')
+.forEach(b=>b.classList.toggle('active',b===button));
+
+document.getElementById('sendCurrency').textContent=c;
+
+calcSend();
+
+}
+
+function calcSend(){
+
+let amount=Math.max(
+0,
+Number(document.getElementById('sendAmt').value)||0
+);
+
+let fee=amount*.02;
+let received=(amount-fee)*sendRate;
+
+document.getElementById('rateText').textContent=
+'1 '+sendCurrency+' = '+sendRate+' KES';
+
+document.getElementById('sendDisplay').textContent=
+amount.toFixed(2)+' '+sendCurrency;
+
+document.getElementById('feeDisplay').textContent=
+fee.toFixed(2)+' '+sendCurrency;
+
+document.getElementById('recv').textContent=
+'KES '+Math.round(received).toLocaleString('en-KE');
+
+}
+
+// GLOBAL TRANSFER REVIEW
+
+function submitGlobal(){
+
+let amount=Number(
+document.getElementById('sendAmt').value
+);
+
+let phone=document.getElementById('recipientPhone').value.trim();
+let name=document.getElementById('recipientName').value.trim();
+
+if(!amount||amount<=0){
+toast('Enter a valid amount to send.');
+return;
+}
+
+if(!phone||!name){
+toast('Enter recipient phone number and name.');
+return;
+}
+
+let received=Math.round(amount*.98*sendRate);
+
+openModal(
+'Transfer Preview',
+'You entered '+amount.toFixed(2)+' '+sendCurrency+
+'. The estimated recipient amount is KES '+
+received.toLocaleString('en-KE')+
+' for '+name+' ('+phone+'). This is only a preview: no transfer has been made.'
+);
+
+}
+
+// TOP UP TABS
+
+function tabTop(t){
+
+document.getElementById('tMpesa')
+.classList.toggle('active',t==='mpesa');
+
+document.getElementById('tCard')
+.classList.toggle('active',t==='card');
+
+document.getElementById('paneMpesa')
+.classList.toggle('hidden',t!=='mpesa');
+
+document.getElementById('paneCard')
+.classList.toggle('hidden',t!=='card');
+
+}
+
+// TOP UP DEMO
+
+function demoTopup(method){
+
+let amount=Number(
+method==='mpesa'
+?document.getElementById('mpesaAmount').value
+:document.getElementById('cardAmount').value
+);
+
+if(!amount||amount<=0){
+toast('Enter a valid top up amount.');
+return;
+}
+
+if(method==='mpesa'&&
+!document.getElementById('mpesaPhone').value.trim()){
+
+toast('Enter your M-Pesa phone number.');
+return;
+
+}
+
+openModal(
+'Payment Not Connected',
+'Your '+(method==='mpesa'?'M-Pesa':'Card / PayPal')+
+' top up request for '+amount+
+' is ready for integration. No payment has been taken and your wallet has not been credited.'
+);
+
+}
+
+// OTHER SERVICES
+
+function openUtility(name){
+
+openModal(
+name+' Service',
+name+' is currently a visual demo. Connect a licensed provider and secure backend before accepting payments or providing this service.'
+);
+
+}
+
+// MODAL
+
+function openModal(title,text){
+
+document.getElementById('modalTitle').textContent=title;
+document.getElementById('modalText').textContent=text;
+
+document.getElementById('modalback')
+.classList.add('show');
+
+}
+
+function closeModal(){
+
+document.getElementById('modalback')
+.classList.remove('show');
+
+}
+
+// NOTIFICATIONS
+
+function toast(msg){
+
+let t=document.getElementById('toast');
+
+t.textContent=msg;
+t.classList.add('show');
+
+clearTimeout(window.toastTimer);
+
+window.toastTimer=setTimeout(()=>{
+t.classList.remove('show');
+},2600);
+
+}
+
+// TRANSACTIONS
+
+function renderTransactions(targetId,limit){
+
+let items=tx.slice(0,limit||tx.length);
+
+document.getElementById(targetId).innerHTML=
+items.length
+?items.map(t=>`
+
+<div class="tx">
+
+<div>
+${t.amount<0?'📤':'📥'}
+${escapeHtml(t.name)}
+<small>${escapeHtml(t.detail)}</small>
+</div>
+
+<b style="color:${t.amount<0?'#c00':'green'}">
+${t.amount<0?'-':'+'}${money(Math.abs(t.amount),'KES')}
+</b>
+
+</div>
+
+`).join('')
+:'<p class="notice">No transactions yet.</p>';
+
+}
+
+function renderHistory(){
+renderTransactions('allTransactions');
+}
+
+function escapeHtml(s){
+
+return String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+
+}
+
+// CARD FEE CALCULATOR
+
+document.getElementById('cardAmount')
+.addEventListener('input',updateCardFee);
+
+document.getElementById('cardCurrency')
+.addEventListener('change',updateCardFee);
+
+function updateCardFee(){
+
+let amount=Math.max(
+0,
+Number(document.getElementById('cardAmount').value)||0
+);
+
+let currency=
+document.getElementById('cardCurrency').value;
+
+document.getElementById('cardFee').textContent=
+(amount*.015).toFixed(2)+' '+currency;
+
+document.getElementById('cardTotal').textContent=
+(amount*1.015).toFixed(2)+' '+currency;
+
+}
+
+// SAVE DEMO DATA
+
+function persist(){
+
+localStorage.setItem(
+'mpglobal_tx',
+JSON.stringify(tx)
+);
+
+}
+
+// INITIALIZE
+
+renderTransactions('transactions',3);
+calcSend();
+updateCardFee();
+
 </script>
+
 </body>
-</html>
+  </html>
